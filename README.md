@@ -1,4 +1,6 @@
-# TechLearn AI Portal — Secure AI-Powered Learning Management System
+# TechLearn AI Portal
+
+AI-powered secure Learning Management System built with React, TypeScript, Supabase, PostgreSQL, and Gemini AI.
 
 <div align="center">
   
@@ -9,11 +11,16 @@
   ![Vite](https://img.shields.io/badge/Vite-5.4-646cff?style=for-the-badge&logo=vite)
   ![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
 
-  **A production-grade, AI-powered LMS with zero-trust security, real-time notifications, and analytics.**
-  
-  *Built for: Software Engineer Portfolio · Cybersecurity Portfolio · AI/Full-Stack Showcase · Final Year Project*
-
 </div>
+
+## Features
+
+- Role-based Student & Teacher authentication
+- Course management
+- Assignment submission and grading
+- AI learning assistant
+- Secure database with RLS
+- Responsive modern UI
 
 ---
 
