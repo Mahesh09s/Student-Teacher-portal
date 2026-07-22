@@ -10,6 +10,8 @@ export interface UserProfile {
   full_name: string;
   role: UserRole;
   avatar_url?: string;
+  bio?: string;
+  skills?: string[];
   mfa_enabled?: boolean;
   created_at?: string;
 }
@@ -55,13 +57,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           await fetchProfile(currentSession.user);
         } else {
           // Check local stored demo user if exists for instant evaluation
-          const savedDemo = localStorage.getItem("nxtgen_demo_user");
+          const savedDemo = localStorage.getItem("Tech_demo_user");
           if (savedDemo) {
             try {
               const parsed = JSON.parse(savedDemo);
               setUser(parsed);
             } catch {
-              localStorage.removeItem("nxtgen_demo_user");
+              localStorage.removeItem("Tech_demo_user");
             }
           }
         }
@@ -81,7 +83,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setLastAuthTime(new Date().toISOString());
         await fetchProfile(newSession.user);
       } else {
-        const savedDemo = localStorage.getItem("nxtgen_demo_user");
+        const savedDemo = localStorage.getItem("Tech_demo_user");
         if (!savedDemo) {
           setUser(null);
         }
@@ -113,14 +115,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           mfa_enabled: false,
         });
       } else if (data) {
+        const anyData = data as any;
         setUser({
-          id: data.id,
+          id: anyData.id,
           email: authUser.email || "user@example.com",
-          full_name: data.full_name || authUser.email?.split("@")[0] || "User",
-          role: (data.role as UserRole) || "student",
-          avatar_url: data.avatar_url,
+          full_name: anyData.full_name || authUser.email?.split("@")[0] || "User",
+          role: (anyData.role as UserRole) || "student",
+          avatar_url: anyData.avatar_url,
+          bio: anyData.bio,
+          skills: anyData.skills,
           mfa_enabled: true,
-          created_at: data.created_at,
+          created_at: anyData.created_at,
         });
       }
     } catch (e) {
@@ -131,7 +136,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const loginAsDemo = (demoRole: UserRole) => {
     const demoProfile: UserProfile = {
       id: `demo-${demoRole}-${Date.now()}`,
-      email: `${demoRole}.demo@nxtgenlms.edu`,
+      email: `${demoRole}.demo@Techlms.edu`,
       full_name: demoRole === "teacher" ? "Prof. Mahesh Seerla" : demoRole === "admin" ? "Admin (Mahesh Seerla)" : "Alex Johnson",
       role: demoRole,
       avatar_url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
@@ -140,7 +145,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
     setUser(demoProfile);
     setLastAuthTime(new Date().toISOString());
-    localStorage.setItem("nxtgen_demo_user", JSON.stringify(demoProfile));
+    localStorage.setItem("Tech_demo_user", JSON.stringify(demoProfile));
   };
 
   const signOut = async () => {
@@ -149,7 +154,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch (err) {
       console.error("Signout error:", err);
     }
-    localStorage.removeItem("nxtgen_demo_user");
+    localStorage.removeItem("Tech_demo_user");
     setUser(null);
     setSession(null);
   };

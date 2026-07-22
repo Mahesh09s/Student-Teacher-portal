@@ -141,6 +141,82 @@ app.post("/api/ai/teacher-assistant", async (req, res) => {
   }
 });
 
+// AI Assignment Evaluation endpoint (structured grading suggestion)
+app.post("/api/ai/evaluate-submission", async (req, res) => {
+  try {
+    const { submissionContent, assignmentTitle, rubric } = req.body;
+
+    if (!submissionContent || typeof submissionContent !== "string") {
+      return res.status(400).json({ error: "submissionContent is required." });
+    }
+
+    const ai = getAiClient();
+    if (!ai) {
+      // Offline fallback with structured mock response
+      return res.json({
+        suggestedGrade: 78,
+        strengths: [
+          "Submission addresses the core problem statement.",
+          "Code structure is organized and readable.",
+        ],
+        weaknesses: [
+          "Missing edge case handling.",
+          "No inline documentation or comments.",
+        ],
+        improvements: [
+          "Add input validation for boundary conditions.",
+          "Include unit tests to verify correctness.",
+          "Add JSDoc/docstring comments for public functions.",
+        ],
+        summary: "[Offline AI Mode] AI evaluation unavailable. Configure GEMINI_API_KEY for live evaluation.",
+        mode: "offline_fallback",
+      });
+    }
+
+    const systemInstruction = `You are an expert AI academic grading assistant. Analyze the student submission and provide a structured evaluation. 
+Your response MUST be valid JSON only (no markdown, no preamble) in this exact format:
+{
+  "suggestedGrade": <number 0-100>,
+  "strengths": [<string>, ...],
+  "weaknesses": [<string>, ...],
+  "improvements": [<string>, ...],
+  "summary": "<one paragraph summary>"
+}
+Important: You only SUGGEST grades. The teacher makes the final decision. Be constructive and encouraging.`;
+
+    const rubricSection = rubric ? `\n\nGrading Rubric:\n${rubric}` : "";
+    const promptText = `Assignment: "${assignmentTitle}"${rubricSection}\n\nStudent Submission:\n"${submissionContent.slice(0, 4000)}"`;
+
+    const response = await ai.models.generateContent({
+      model: "gemini-3.6-flash",
+      contents: promptText,
+      config: {
+        systemInstruction,
+        temperature: 0.3, // Low temperature for consistent structured output
+      },
+    });
+
+    const rawText = response.text || "";
+
+    // Extract JSON from response (handle potential markdown wrapping)
+    const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) {
+      throw new Error("AI returned non-JSON response");
+    }
+
+    const parsed = JSON.parse(jsonMatch[0]);
+
+    res.json({
+      ...parsed,
+      mode: "live",
+    });
+  } catch (error: unknown) {
+    const errMessage = error instanceof Error ? error.message : "Failed to evaluate submission.";
+    console.error("AI Evaluation Error:", error);
+    res.status(500).json({ error: errMessage });
+  }
+});
+
 async function startServer() {
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({

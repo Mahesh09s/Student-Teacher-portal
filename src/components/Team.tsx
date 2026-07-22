@@ -7,21 +7,21 @@ const Team = () => {
       role: "Full Stack Developer",
       github: "https://github.com",
       linkedin: "https://linkedin.com",
-      email: "alex@nxtgenlms.com",
+      email: "alex@Techlms.com",
     },
     {
       name: "Sarah Chen",
       role: "UI/UX Designer",
       github: "https://github.com",
       linkedin: "https://linkedin.com",
-      email: "sarah@nxtgenlms.com",
+      email: "sarah@Techlms.com",
     },
     {
       name: "Michael Rodriguez",
       role: "Backend Engineer",
       github: "https://github.com",
       linkedin: "https://linkedin.com",
-      email: "michael@nxtgenlms.com",
+      email: "michael@Techlms.com",
     },
   ];
 
@@ -33,7 +33,7 @@ const Team = () => {
             Meet the <span className="text-primary">Team</span>
           </h2>
           <p className="text-lg text-muted-foreground">
-            The talented developers behind Nxtgen LMS
+            The talented developers behind Tech LMS
           </p>
         </div>
 

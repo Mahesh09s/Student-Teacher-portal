@@ -15,9 +15,19 @@ import CreateAssignment from "./pages/CreateAssignment";
 import AssignmentDetail from "./pages/AssignmentDetail";
 import Discussions from "./pages/Discussions";
 import SecurityDashboardPage from "./pages/SecurityDashboardPage";
+import Analytics from "./pages/Analytics";
+import Profile from "./pages/Profile";
+import Notifications from "./pages/Notifications";
 import NotFound from "./pages/NotFound";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 2, // 2 minutes
+      retry: 1,
+    },
+  },
+});
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -27,8 +37,11 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <Routes>
+            {/* Public */}
             <Route path="/" element={<Index />} />
             <Route path="/auth" element={<Auth />} />
+
+            {/* App — authenticated */}
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/courses" element={<Courses />} />
             <Route path="/my-courses" element={<MyCourses />} />
@@ -38,7 +51,13 @@ const App = () => (
             <Route path="/assignment/:id" element={<AssignmentDetail />} />
             <Route path="/discussions" element={<Discussions />} />
             <Route path="/security" element={<SecurityDashboardPage />} />
-            {/* CATCH-ALL ROUTE */}
+
+            {/* New pages */}
+            <Route path="/analytics" element={<Analytics />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/notifications" element={<Notifications />} />
+
+            {/* Catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

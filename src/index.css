@@ -80,4 +80,77 @@ All colors MUST be HSL.
   .gradient-primary {
     background: var(--gradient-primary);
   }
+
+  /* Page transition animation */
+  .page-fade-in {
+    animation: pageFadeIn 0.25s ease-out;
+  }
+
+  @keyframes pageFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Notification unread pulse */
+  .notification-dot-pulse {
+    animation: notifPulse 2s infinite;
+  }
+
+  @keyframes notifPulse {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(217 91% 60% / 0.6); }
+    50% { box-shadow: 0 0 0 6px hsl(217 91% 60% / 0); }
+  }
+
+  /* Skeleton shimmer */
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(222 47% 15%) 25%,
+      hsl(222 47% 20%) 50%,
+      hsl(222 47% 15%) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Gradient text */
+  .text-gradient-primary {
+    background: linear-gradient(135deg, hsl(217 91% 60%), hsl(142 76% 36%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Chart container base */
+  .chart-container {
+    @apply bg-slate-950 rounded-xl border border-slate-800 p-4;
+  }
+
+  /* Scrollbar styling for dark theme */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(222 47% 11%);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(217 33% 30%);
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(217 91% 50%);
+  }
 }
+

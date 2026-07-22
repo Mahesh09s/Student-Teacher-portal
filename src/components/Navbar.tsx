@@ -21,7 +21,7 @@ const Navbar = () => {
           <div className="flex items-center gap-2">
             <GraduationCap className="h-8 w-8 text-primary" />
             <span className="text-xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              Nxtgen LMS
+              Tech LMS
             </span>
           </div>
 

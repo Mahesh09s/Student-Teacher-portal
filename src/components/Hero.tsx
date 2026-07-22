@@ -26,7 +26,7 @@ const Hero = () => {
             <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
               Welcome to{" "}
               <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-                Nxtgen LMS
+                Tech LMS
               </span>
             </h1>
             

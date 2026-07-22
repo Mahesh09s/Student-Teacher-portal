@@ -40,7 +40,7 @@ const HowItWorks = () => {
             How It <span className="text-primary">Works</span>
           </h2>
           <p className="text-lg text-muted-foreground">
-            Get started with Nxtgen LMS in four simple steps and transform your learning experience
+            Get started with Tech LMS in four simple steps and transform your learning experience
           </p>
         </div>
 

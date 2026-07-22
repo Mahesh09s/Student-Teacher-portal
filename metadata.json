@@ -1,5 +1,5 @@
 {
-  "name": "Nxtgen LMS",
+  "name": "Tech LMS",
   "description": "Next Generation Learning Management System built for students and teachers",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

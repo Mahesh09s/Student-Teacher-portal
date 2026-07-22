@@ -8,10 +8,10 @@ const About = () => {
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16 animate-fade-in">
           <h2 className="text-4xl lg:text-5xl font-bold mb-6">
-            About <span className="text-primary">Nxtgen LMS</span>
+            About <span className="text-primary">Tech LMS</span>
           </h2>
           <p className="text-lg text-muted-foreground">
-            Nxtgen LMS is a comprehensive Learning Management System designed to bridge the gap between
+            Tech LMS is a comprehensive Learning Management System designed to bridge the gap between
             students and teachers through innovative technology and intuitive design.
           </p>
         </div>

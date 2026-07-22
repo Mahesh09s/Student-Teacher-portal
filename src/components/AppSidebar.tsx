@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { GraduationCap, Home, BookOpen, FileText, Award, MessageSquare, Settings, LogOut, ShieldCheck, Bot, TestTube2, UserCheck, Sparkles } from "lucide-react";
+import { GraduationCap, Home, BookOpen, FileText, Award, MessageSquare, Settings, LogOut, ShieldCheck, Bot, TestTube2, UserCheck, Sparkles, BarChart2, User } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   Sidebar,
@@ -29,7 +29,7 @@ export function AppSidebar({ role: propsRole }: AppSidebarProps) {
   const collapsed = state === "collapsed";
   const navigate = useNavigate();
   const { user, role: authRole, isTeacher, loginAsDemo, signOut } = useAuth();
-  
+
   const currentRole = propsRole || authRole || "student";
 
   const [aiModalOpen, setAiModalOpen] = useState(false);
@@ -40,6 +40,7 @@ export function AppSidebar({ role: propsRole }: AppSidebarProps) {
     { title: "Courses", url: "/courses", icon: BookOpen },
     { title: "Create Course", url: "/create-course", icon: Sparkles },
     { title: "Discussions", url: "/discussions", icon: MessageSquare },
+    { title: "Analytics", url: "/analytics", icon: BarChart2 },
     { title: "Security & Audit", url: "/security", icon: ShieldCheck },
   ];
 
@@ -48,6 +49,7 @@ export function AppSidebar({ role: propsRole }: AppSidebarProps) {
     { title: "Explore Courses", url: "/courses", icon: BookOpen },
     { title: "My Courses", url: "/my-courses", icon: BookOpen },
     { title: "Discussions", url: "/discussions", icon: MessageSquare },
+    { title: "Analytics", url: "/analytics", icon: BarChart2 },
     { title: "Security & Audit", url: "/security", icon: ShieldCheck },
   ];
 
@@ -61,7 +63,7 @@ export function AppSidebar({ role: propsRole }: AppSidebarProps) {
 
   const toggleRoleDemo = () => {
     const targetRole = currentRole === "teacher" ? "student" : "teacher";
-    loginAsDemo(targetRole);
+    loginAsDemo(targetRole as "student" | "teacher");
     toast.info(`Switched role session to ${targetRole.toUpperCase()}`);
   };
 
@@ -69,18 +71,20 @@ export function AppSidebar({ role: propsRole }: AppSidebarProps) {
     <>
       <Sidebar className={collapsed ? "w-14" : "w-64"} collapsible="icon">
         <SidebarContent>
+          {/* Logo */}
           <div className="p-4 flex items-center justify-between border-b border-slate-800">
             <div className="flex items-center gap-2">
               <GraduationCap className="h-7 w-7 text-primary shrink-0" />
               {!collapsed && (
                 <div>
-                  <span className="text-sm font-bold text-slate-100 block leading-tight">Nxtgen LMS</span>
+                  <span className="text-sm font-bold text-slate-100 block leading-tight">Tech LMS</span>
                   <span className="text-[10px] text-emerald-400 font-medium">Secure AI Portal</span>
                 </div>
               )}
             </div>
           </div>
 
+          {/* Role Switch Card */}
           {!collapsed && (
             <div className="px-3 pt-3 pb-1">
               <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 space-y-2">
@@ -102,6 +106,7 @@ export function AppSidebar({ role: propsRole }: AppSidebarProps) {
             </div>
           )}
 
+          {/* Navigation */}
           <SidebarGroup>
             <SidebarGroupLabel>{!collapsed && "Navigation"}</SidebarGroupLabel>
             <SidebarGroupContent>
@@ -127,6 +132,31 @@ export function AppSidebar({ role: propsRole }: AppSidebarProps) {
             </SidebarGroupContent>
           </SidebarGroup>
 
+          {/* Profile Link */}
+          <SidebarGroup>
+            <SidebarGroupLabel>{!collapsed && "Account"}</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild>
+                    <NavLink
+                      to="/profile"
+                      className={({ isActive }) =>
+                        isActive
+                          ? "bg-primary/15 text-primary font-semibold border-l-2 border-primary"
+                          : "hover:bg-slate-800/60 text-slate-300"
+                      }
+                    >
+                      <User className="h-4 w-4" />
+                      {!collapsed && <span>Profile</span>}
+                    </NavLink>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+
+          {/* AI & Testing Tools */}
           <SidebarGroup>
             <SidebarGroupLabel>{!collapsed && "AI & Testing Tools"}</SidebarGroupLabel>
             <SidebarGroupContent className="px-2 space-y-1">

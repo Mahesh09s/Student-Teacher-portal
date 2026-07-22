@@ -106,7 +106,7 @@ const AssignmentDetail: React.FC = () => {
           .maybeSingle();
 
         if (submissionData) {
-          setSubmission(submissionData as SubmissionData);
+          setSubmission(submissionData as unknown as SubmissionData);
           setContent(submissionData.content || "");
         }
       } else {
@@ -120,7 +120,7 @@ const AssignmentDetail: React.FC = () => {
           .eq("assignment_id", id);
 
         if (submissionsData && submissionsData.length > 0) {
-          setSubmissions(submissionsData as SubmissionData[]);
+          setSubmissions(submissionsData as unknown as SubmissionData[]);
         } else {
           setSubmissions([
             {

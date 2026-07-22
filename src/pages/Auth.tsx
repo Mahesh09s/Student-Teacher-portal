@@ -63,7 +63,7 @@ const Auth = () => {
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-2 mb-4">
             <GraduationCap className="h-10 w-10 text-primary" />
-            <span className="text-2xl font-bold">Nxtgen LMS</span>
+            <span className="text-2xl font-bold">Tech LMS</span>
           </div>
           <h1 className="text-3xl font-bold mb-2">
             {isLogin ? "Welcome Back" : "Get Started"}
