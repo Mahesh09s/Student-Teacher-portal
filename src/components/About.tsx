@@ -6,13 +6,12 @@ const About = () => {
       <div className="absolute inset-0 gradient-primary opacity-30" />
       
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16 animate-fade-in">
-          <h2 className="text-4xl lg:text-5xl font-bold mb-6">
-            About <span className="text-primary">Tech LMS</span>
+        <div className="max-w-3xl mx-auto text-center space-y-6">
+          <h2 className="text-3xl md:text-4xl font-bold">
+            About <span className="text-primary">TechLearn AI Portal</span>
           </h2>
-          <p className="text-lg text-muted-foreground">
-            Tech LMS is a comprehensive Learning Management System designed to bridge the gap between
-            students and teachers through innovative technology and intuitive design.
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            TechLearn AI Portal is a comprehensive enterprise-grade Learning Management System designed to bridge the gap between traditional education and modern digital collaboration. Our mission is to empower both educators and students with intelligent tools that enhance the teaching and learning experience.
           </p>
         </div>
 

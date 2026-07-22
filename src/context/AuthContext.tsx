@@ -136,7 +136,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const loginAsDemo = (demoRole: UserRole) => {
     const demoProfile: UserProfile = {
       id: `demo-${demoRole}-${Date.now()}`,
-      email: `${demoRole}.demo@Techlms.edu`,
+      email: `${demoRole}.demo@techlearn.ai`,
       full_name: demoRole === "teacher" ? "Prof. Mahesh Seerla" : demoRole === "admin" ? "Admin (Mahesh Seerla)" : "Alex Johnson",
       role: demoRole,
       avatar_url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",

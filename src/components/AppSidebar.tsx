@@ -77,8 +77,8 @@ export function AppSidebar({ role: propsRole }: AppSidebarProps) {
               <GraduationCap className="h-7 w-7 text-primary shrink-0" />
               {!collapsed && (
                 <div>
-                  <span className="text-sm font-bold text-slate-100 block leading-tight">Tech LMS</span>
-                  <span className="text-[10px] text-emerald-400 font-medium">Secure AI Portal</span>
+                  <span className="text-sm font-bold text-slate-100 block leading-tight">TechLearn AI</span>
+                  <span className="text-[10px] text-emerald-400 font-medium">Secure Portal</span>
                 </div>
               )}
             </div>

@@ -1,5 +1,5 @@
 -- ============================================================
--- Tech LMS Enhancement Migration — Additive Only
+-- TechLearn AI Portal Enhancement Migration — Additive Only
 -- ============================================================
 
 -- 1. Add missing columns to profiles table

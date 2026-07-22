@@ -8,7 +8,7 @@ const Footer = () => {
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <GraduationCap className="h-8 w-8 text-primary" />
-              <span className="text-xl font-bold">Tech LMS</span>
+              <span className="text-xl font-bold">TechLearn AI Portal</span>
             </div>
             <p className="text-sm text-muted-foreground">
               Empowering education through innovative technology and seamless learning experiences.
@@ -67,7 +67,7 @@ const Footer = () => {
         </div>
 
         <div className="pt-8 border-t border-border text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Tech LMS. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} TechLearn AI Portal. All rights reserved.</p>
         </div>
       </div>
     </footer>

@@ -40,8 +40,8 @@ const Contact = () => {
                   <Mail className="h-6 w-6 text-primary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold mb-1">Email</h3>
-                  <p className="text-muted-foreground">contact@Techlms.com</p>
+                  <p className="font-medium">Email</p>
+                  <p className="text-muted-foreground">contact@techlearn.ai</p>
                 </div>
               </div>
             </div>

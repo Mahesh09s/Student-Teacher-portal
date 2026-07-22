@@ -1,5 +1,5 @@
 /**
- * Shared TypeScript interfaces for Tech LMS
+ * Shared TypeScript interfaces for TechLearn AI Portal
  * Import from here to eliminate `any` types across the codebase.
  */
 

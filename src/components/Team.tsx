@@ -7,21 +7,21 @@ const Team = () => {
       role: "Full Stack Developer",
       github: "https://github.com",
       linkedin: "https://linkedin.com",
-      email: "alex@Techlms.com",
+      email: "alex@techlearn.ai",
     },
     {
       name: "Sarah Chen",
       role: "UI/UX Designer",
       github: "https://github.com",
       linkedin: "https://linkedin.com",
-      email: "sarah@Techlms.com",
+      email: "sarah@techlearn.ai",
     },
     {
       name: "Michael Rodriguez",
       role: "Backend Engineer",
       github: "https://github.com",
       linkedin: "https://linkedin.com",
-      email: "michael@Techlms.com",
+      email: "michael@techlearn.ai",
     },
   ];
 
@@ -33,7 +33,7 @@ const Team = () => {
             Meet the <span className="text-primary">Team</span>
           </h2>
           <p className="text-lg text-muted-foreground">
-            The talented developers behind Tech LMS
+            The talented developers behind TechLearn AI Portal
           </p>
         </div>
 

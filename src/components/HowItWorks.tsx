@@ -35,12 +35,10 @@ const HowItWorks = () => {
   return (
     <section id="how-it-works" className="py-24 relative">
       <div className="container mx-auto px-4">
-        <div className="text-center max-w-3xl mx-auto mb-16 animate-fade-in">
-          <h2 className="text-4xl lg:text-5xl font-bold mb-6">
-            How It <span className="text-primary">Works</span>
-          </h2>
-          <p className="text-lg text-muted-foreground">
-            Get started with Tech LMS in four simple steps and transform your learning experience
+        <div className="text-center max-w-2xl mx-auto mb-16 animate-fade-in">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">How It Works</h2>
+          <p className="text-muted-foreground text-lg">
+            Get started with TechLearn AI Portal in four simple steps and transform your learning experience
           </p>
         </div>
 

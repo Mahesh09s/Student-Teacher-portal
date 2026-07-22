@@ -1,8 +1,8 @@
-# Tech LMS — Secure AI-Powered Learning Management System
+# TechLearn AI Portal — Secure AI-Powered Learning Management System
 
 <div align="center">
   
-  ![Tech LMS](https://img.shields.io/badge/Tech%20LMS-v2.0-6366f1?style=for-the-badge&logo=graduation-cap)
+  ![TechLearn AI](https://img.shields.io/badge/TechLearn%20AI-v2.0-6366f1?style=for-the-badge&logo=graduation-cap)
   ![React](https://img.shields.io/badge/React-18.3-61dafb?style=for-the-badge&logo=react)
   ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178c6?style=for-the-badge&logo=typescript)
   ![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ecf8e?style=for-the-badge&logo=supabase)
@@ -35,7 +35,7 @@
 
 ## 🎯 Project Overview
 
-**Tech LMS** is a full-stack Learning Management System that demonstrates advanced software engineering skills across three domains:
+**TechLearn AI Portal** is a full-stack enterprise-grade Learning Management System that demonstrates advanced software engineering skills across three domains:
 
 | Domain | Technologies |
 |--------|-------------|
