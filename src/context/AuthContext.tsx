@@ -99,11 +99,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const fetchProfile = async (authUser: User) => {
     try {
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("*")
-        .eq("id", authUser.id)
-        .single();
+      const [{ data, error }, { data: roleRow }] = await Promise.all([
+        supabase
+          .from("profiles")
+          .select("*")
+          .eq("id", authUser.id)
+          .single(),
+        supabase
+          .from("user_roles")
+          .select("role")
+          .eq("user_id", authUser.id)
+          .maybeSingle(),
+      ]);
+
+      const metadataRole = authUser.user_metadata?.role as UserRole | undefined;
+      const resolvedRole: UserRole =
+        (roleRow?.role as UserRole) ||
+        ((data as any)?.role as UserRole) ||
+        metadataRole ||
+        "student";
 
       if (error) {
         console.warn("Could not fetch profile from database, using auth fallback:", error.message);
@@ -111,7 +125,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           id: authUser.id,
           email: authUser.email || "user@example.com",
           full_name: authUser.user_metadata?.full_name || authUser.email?.split("@")[0] || "User",
-          role: (authUser.user_metadata?.role as UserRole) || "student",
+          role: resolvedRole,
           mfa_enabled: false,
         });
       } else if (data) {
@@ -120,7 +134,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           id: anyData.id,
           email: authUser.email || "user@example.com",
           full_name: anyData.full_name || authUser.email?.split("@")[0] || "User",
-          role: (anyData.role as UserRole) || "student",
+          role: resolvedRole,
           avatar_url: anyData.avatar_url,
           bio: anyData.bio,
           skills: anyData.skills,
@@ -130,6 +144,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     } catch (e) {
       console.error("Profile fetch exception:", e);
+      setUser({
+        id: authUser.id,
+        email: authUser.email || "user@example.com",
+        full_name: authUser.user_metadata?.full_name || authUser.email?.split("@")[0] || "User",
+        role: (authUser.user_metadata?.role as UserRole) || "student",
+        mfa_enabled: false,
+      });
     }
   };
 
