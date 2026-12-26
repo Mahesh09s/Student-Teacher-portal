@@ -2,15 +2,35 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || 'https://placeholder.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || 'placeholder-key';
+const envUrl = import.meta.env.VITE_SUPABASE_URL;
+const envKey =
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+  import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+export const isSupabaseConfigured = Boolean(
+  envUrl &&
+    envKey &&
+    !envUrl.includes('placeholder.supabase.co') &&
+    envKey !== 'placeholder-key' &&
+    envKey !== 'your-anon-key-here'
+);
+
+if (!isSupabaseConfigured && typeof console !== 'undefined') {
+  console.warn(
+    '[Supabase] Missing VITE_SUPABASE_URL or VITE_SUPABASE_PUBLISHABLE_KEY. ' +
+      'Using placeholder client; authentication and database queries will not connect until configured.'
+  );
+}
+
+const SUPABASE_URL = envUrl || 'https://placeholder.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = envKey || 'placeholder-key';
 
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";
 
 export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
-    storage: localStorage,
+    storage: typeof window !== 'undefined' ? window.localStorage : undefined,
     persistSession: true,
     autoRefreshToken: true,
   }
